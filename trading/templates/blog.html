@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% comment %} blog.html {% endcomment %}
+{% block body %}
+    {% block content1 %}
+        {% for blog in blogs %}
+            <div class="flex flex-col lg:mx-20 md:flex-row items-center p-5">
+                <div class='md:w-1/2 py-4 h-70 px-18'>
+                    <p class='text-3xl text-[#ccff00] text-center p-4 font-bold'>{{ blog.heading1 }}</p>
+                    <p class="text-2xl text-white text-center">{{ blog.heading2 }}</p>
+                </div>
+                <div class='md:w-1/2 px-20 justify-items-center'>
+                    <div class='p-3 border border-[#ccff00] rounded-full justify-items-center'>
+                        <img src="{{ blog.image.url }}" alt="Blog Image" class="h-75 rounded-full mb-4 w-65">
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-white text-center">No blogs found.</p>
+        {% endfor %}
+
+        <div class="px-4 py-8 lg:mx-20">
+            <div class='flex mx-4 border rounded-xl border-[#ccff00] justify-between my-10'>
+                <a href="{% url 'blog_content' content_type='stock' %}" 
+                   class='text-[#ccff00] p-4 text-2xl {% if active_tab == 'stock' %}bg-white rounded-xl text-black{% endif %}'>Stocks</a>
+                
+                <a href="{% url 'blog_content' content_type='personalfin' %}" 
+                   class='text-[#ccff00] p-4 text-2xl {% if active_tab == 'personalfin' %}bg-white rounded-xl text-black{% endif %}'>Personal Finance</a>
+                
+                <a href="{% url 'blog_content' content_type='mutualfund' %}" 
+                   class='text-[#ccff00] p-4 text-2xl {% if active_tab == 'mutualfund' %}bg-white rounded-xl text-black{% endif %}'>Mutual Funds</a>
+                
+                <a href="{% url 'blog_content' content_type='future' %}" 
+                   class='text-[#ccff00]  p-4 text-2xl {% if active_tab == 'future' %}bg-white rounded-xl text-black{% endif %}'>F&O</a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for item in content %}
+                <div class="bg-gray-100 bg-white rounded-2xl shadow p-4 text-center">
+                    <img src="{{ item.image.url}}" alt="Content Image" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-gray-500 mb-2">{{ item.published }}</p>
+                    <p class="text-lg font-semibold text-gray-800">{{ item.heading }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        {% block content %}
+        {% endblock %}
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "blog.html" %}
+
+{% comment %} personalfin.html {% endcomment %}
+{% block content %}
+<div class=" px-4 py-8 lg:mx-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for stock in stocks %}
+        <div class="bg-gray-100 bg-white rounded-2xl shadow p-4 text-center">
+            <img src="{{ stock.image.url}}" alt="Stock Image" class="w-full h-48 object-cover rounded-lg mb-4">
+            <p class="text-sm text-gray-500 mb-2">{{ stock.published }}</p>
+            <p class="text-lg font-semibold text-gray-800">{{ stock.heading }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
